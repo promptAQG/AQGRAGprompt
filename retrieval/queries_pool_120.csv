@@ -1,0 +1,121 @@
+question_id,chapter,section,subsection,question,answer,question_type,category
+Q001,Chapter 1,The Indian Subcontinent and History,1.1,What is history?,History is a coherent account of the significant past events in the progress of human culture.,one-sentence,Factual
+Q002,Chapter 1,The Indian Subcontinent and History,1.1,Where do human settlements flourish?,Human settlements have flourished wherever the means of living are plentiful.,one-sentence,Factual
+Q003,Chapter 1,The Indian Subcontinent and History,1.1,What do the people in the hilly region depend on for their food?,In hilly regions people depend more on hunting and gathering for their food.,one-sentence,Factual
+Q004,Chapter 1,The Indian Subcontinent and History,1.2;1.3,Which is the earliest civilization in India?,The earliest civilization in India was the Harappan civilization.,one-sentence,Factual
+Q005,Chapter 1,The Indian Subcontinent and History,1.1,What does human life depend on?,Human life in any region depends to a large extent on its geographical characteristics.,short-answer,Conceptual
+Q006,Chapter 1,The Indian Subcontinent and History,1.2,What features of our surroundings form the means of our livelihood?,"The climate, rainfall, agricultural produce, flora and fauna of the region.",short-answer,Factual
+Q007,Chapter 1,The Indian Subcontinent and History,1.3,Which region is known as the Indian subcontinent?,"South Asia - Afghanistan, Pakistan, Nepal, Bhutan, Bangladesh, Sri Lanka and India together.",short-answer,Factual
+Q008,Chapter 1,The Indian Subcontinent and History,1.1,Give reasons: There is a close relation between history and geography.,"Because 'place' is a pillar of history and human life, settlements, diet and culture all depend on geographical conditions.",give-reason,Cause
+Q009,Chapter 1,The Indian Subcontinent and History,1.1,Give reasons: People are forced to leave their settlements.,"Degradation of the environment, drought and invasions cause scarcity of the means of living, forcing people to leave.",give-reason,Cause
+Q010,Chapter 1,The Indian Subcontinent and History,1.1,Explain the difference in the human life in the hilly regions and that on the plains.,"Hilly life is more strenuous with scarce fertile land and reliance on hunting and gathering, while the plains have abundant fertile land, grains and vegetables.",explain,Comparison
+Q011,Chapter 1,The Indian Subcontinent and History,1.2,Which mountain ranges lie in the north of India?,The Himalaya (and Hindukush) ranges.,map-question,Factual
+Q012,Chapter 1,The Indian Subcontinent and History,1.2,Which are the routes to India from the northwest?,The land routes through the Khyber and Bolan passes in the Hindukush mountains.,map-question,Factual
+Q013,Chapter 1,The Indian Subcontinent and History,1.2,Where do the Ganga and Brahmaputra meet?,In the region of present-day Bangladesh.,map-question,Factual
+Q014,Chapter 1,The Indian Subcontinent and History,1.2,Name the islands to the east of the Indian peninsula.,Andaman and Nicobar islands.,map-question,Factual
+Q015,Chapter 1,The Indian Subcontinent and History,1.2,In which part of India do we see the Thar Desert?,"In the northwest - Rajasthan, Haryana and parts of Gujarat.",map-question,Factual
+Q016,Chapter 2,Sources of History,2.2,"In the past, what materials were used for writing?","Potsherds, unbaked bricks, birch (bhurja) bark, copper-plates, palm leaves and stone.",one-sentence,Factual
+Q017,Chapter 2,Sources of History,2.4,What information is obtained from Vedic literature?,Information about the ancient period from 1500 BCE onwards and the day-to-day life and changes of the Vedic period.,one-sentence,Factual
+Q018,Chapter 2,Sources of History,2.3;2.4,Which literature is preserved by oral tradition?,"The Vedic, Buddhist and Jain literature.",one-sentence,Factual
+Q019,Chapter 2,Sources of History,2.1;2.2;2.3,"Classify the following as material, written and oral sources: Copper-plate, folk tales, pottery, beads, travelogues, owis, inscriptions, Vedic literature, stupa, coin, Puranas.","Material: pottery, beads, stupa, coin. Written: copper-plate, travelogues, inscriptions, Puranas. Oral: folk tales, owis, Vedic literature.",classify,Application
+Q020,Chapter 3,The Harappan Civilization,3.1,How did the civilization get the name Harappa?,"Because archaeological excavation first began at Harappa, the civilization came to be known as the Harappan Civilization.",one-sentence,Cause
+Q021,Chapter 3,The Harappan Civilization,3.3,What patterns are seen on the Harappan pots?,"Fishscales, interlocking circles and pipal leaves.",one-sentence,Factual
+Q022,Chapter 3,The Harappan Civilization,3.6,What cloth did the Harappan traders supply to Egypt?,Muslin cloth.,one-sentence,Factual
+Q023,Chapter 3,The Harappan Civilization,3.1,What will you do when you visit an ancient site to obtain more information about it and to conserve it?,,application,Application
+Q024,Chapter 3,The Harappan Civilization,3.3,What stone was used to make the Harappan seals?,Steatite.,one-word,Factual
+Q025,Chapter 3,The Harappan Civilization,3.5,"Fill in the details of human life during the Harappan period (major crops, clothes, ornaments).","Crops: wheat, barley, ragi, peas, sesame, lentils. Clothes: knee-length cloth and an upper garment. Ornaments: necklaces, rings, armlets, waistbands, bangles.",fill-chart,Application
+Q026,Chapter 4,The Vedic Civilization,4.2,Name the women scholars in Vedic literature.,"Lopamudra, Gargi and Maitreyi.",name,Factual
+Q027,Chapter 4,The Vedic Civilization,4.2,Name the means of entertainment in the Vedic period.,"Singing, playing musical instruments, dance, board games, chariot-race and hunting.",name,Factual
+Q028,Chapter 4,The Vedic Civilization,4.3,Name the four ashramas.,"Brahmacharyashrama, grihasthashrama, vanaprasthashrama and sanyasashrama.",name,Factual
+Q029,Chapter 4,The Vedic Civilization,4.1,Right or wrong? Rigveda - Mantras uttered during yajna.,Wrong; mantras uttered during yajna belong to the Yajurveda.,true-false,Factual
+Q030,Chapter 4,The Vedic Civilization,4.1,Right or wrong? Samaveda - Guidance on singing a mantra during yajna rites.,Right.,true-false,Factual
+Q031,Chapter 4,The Vedic Civilization,4.1,Right or wrong? Atharvaveda - The Veda derived its name from Atharva rishi.,Right.,true-false,Factual
+Q032,Chapter 4,The Vedic Civilization,4.1,What is the language of Vedic literature?,Sanskrit.,one-word,Factual
+Q033,Chapter 4,The Vedic Civilization,4.1,What is the meaning of vid?,'To know' / 'knowledge'.,one-word,Factual
+Q034,Chapter 4,The Vedic Civilization,4.2,Who is the head of a family (in the Vedic period)?,The grihapati.,one-word,Factual
+Q035,Chapter 4,The Vedic Civilization,4.3,Who is the head of shrenis?,The shreshthi.,one-word,Factual
+Q036,Chapter 4,The Vedic Civilization,4.2,What foods were included in the diet of the Vedic people?,"Wheat, barley and rice; milk, yoghurt, ghee, butter, honey, black gram, lentil, sesame and meat.",short-answer,Factual
+Q037,Chapter 4,The Vedic Civilization,4.3,Why were cows priced highly?,Because cows were used as a means of exchange.,give-reason,Cause
+Q038,Chapter 4,The Vedic Civilization,4.3,What was a man expected to do in sanyasashrama?,"To renounce all relations and lead life to understand the meaning of human life, not staying in one place.",short-answer,Factual
+Q039,Chapter 4,The Vedic Civilization,4.4,Write notes on the religious ideas during the Vedic period.,Forces of nature were worshipped as deities; offerings (havi) were made into the yajna fire; rita was the cycle of nature and following its laws was dharma.,note,Conceptual
+Q040,Chapter 4,The Vedic Civilization,4.2,Write notes on houses in the Vedic period.,Houses were earthen or wattle-and-daub constructions called griha or shala.,note,Conceptual
+Q041,Chapter 4,The Vedic Civilization,4.5,Write notes on the political system in the Vedic period.,"Village head gramani; vish under vishpati; jana/janapad under nripa (raja); guided by sabha, samiti, vidath and jana.",note,Conceptual
+Q042,Chapter 5,Religious Trends in Ancient India,5.1,The principle of ___ is very important in Jainism.,Non-violence (ahimsa).,fill-blank,Factual
+Q043,Chapter 5,Religious Trends in Ancient India,5.2,An extraordinary feature of Gautama Buddha's personality is his ___ for all living beings.,Compassion (Karuna).,fill-blank,Factual
+Q044,Chapter 5,Religious Trends in Ancient India,5.1,What were the teachings of Vardhaman Mahavir?,"Non-violence, the Five Great Vows and Three Jewels, Anekantavada, and 'Love all living things', 'Have mercy and compassion', 'Live and let live'.",short-answer,Conceptual
+Q045,Chapter 5,Religious Trends in Ancient India,5.2,Which famous quote of Gautama Buddha have you read here and what values does it uphold?,"'Even the little quail can chirp freely in her nest', upholding the values of freedom and equality.",short-answer,Inferential
+Q046,Chapter 5,Religious Trends in Ancient India,5.3,What virtues are emphasized in Judaism?,"Justice, truth, peace, love, compassion, humility, charity, ethical speech and self-respect.",short-answer,Factual
+Q047,Chapter 5,Religious Trends in Ancient India,5.4,What are the teachings of Christianity?,"There is one God, the loving father of all; love everyone including enemies; forgive those who err; the Bible is the holy book.",short-answer,Conceptual
+Q048,Chapter 5,Religious Trends in Ancient India,5.5,What are the teachings of Islam?,"There is one Allah and Muhammad is his Prophet; Allah is eternal, all powerful and merciful; the purpose of life is to worship Allah.",short-answer,Conceptual
+Q049,Chapter 5,Religious Trends in Ancient India,5.6,What is at the core of Parsee thinking?,"Three principles of conduct: good thoughts, good words and good deeds.",short-answer,Factual
+Q050,Chapter 5,Religious Trends in Ancient India,5.2,Write notes on Aryasatyas.,The Four Noble Truths: there is suffering; there is a cause; suffering can end; and there is a way (the Eight-fold Path).,note,Conceptual
+Q051,Chapter 5,Religious Trends in Ancient India,5.2,Write notes on Panchasheel.,"Five rules: stay away from killing animals, stealing, unethical conduct, telling lies and intoxicants.",note,Conceptual
+Q052,Chapter 5,Religious Trends in Ancient India,5.1,Why was the name 'Jina' given to Vardhaman Mahavir?,Because the joy of comforts and discomfort of undesired things had no impact on him - he was a conqueror (Jina) of passions.,give-reason,Cause
+Q053,Chapter 5,Religious Trends in Ancient India,5.2,Why did Gautama Buddha come to be called the Buddha?,Because he had attained knowledge (Bodhi) of human life in its entirety.,give-reason,Cause
+Q054,Chapter 6,Janapadas and Mahajanapadas,6.1,What is meant by janapada?,Janapadas were the many small States of the post-Vedic period spread across the subcontinent.,one-sentence,Factual
+Q055,Chapter 6,Janapadas and Mahajanapadas,6.2,What is meant by mahajanapada?,Janapadas that became stronger and expanded their boundaries came to be known as mahajanapadas.,one-sentence,Factual
+Q056,Chapter 6,Janapadas and Mahajanapadas,6.3,Where was the first Buddhist Council held?,At Rajgriha.,one-sentence,Factual
+Q057,Chapter 6,Janapadas and Mahajanapadas,6.3,Who introduced the system of standard weights and measures?,The Nandas.,one-sentence,Factual
+Q058,Chapter 6,Janapadas and Mahajanapadas,6.1,Which janapada occupied some part of today's Maharashtra?,The Ashmak janapada.,name,Factual
+Q059,Chapter 6,Janapadas and Mahajanapadas,6.1,Which assembly was made up of the senior citizens of a janapada?,The gana-parishad.,name,Factual
+Q060,Chapter 6,Janapadas and Mahajanapadas,6.1,What was the venue of discussions called?,The santhagar.,name,Factual
+Q061,Chapter 6,Janapadas and Mahajanapadas,6.1,To which janapada did Gautama Buddha belong?,The Shakya Republic.,name,Factual
+Q062,Chapter 6,Janapadas and Mahajanapadas,6.3,Who had a four-column army?,The Nandas.,name,Factual
+Q063,Chapter 6,Janapadas and Mahajanapadas,6.3,"Match: Sangiti, Dhananand, Pataligram with Ajatshatru, Parishad, Mahagovind, Nanda King.",Sangiti - Ajatshatru; Dhananand - Nanda King; Pataligram - Ajatshatru.,match,Factual
+Q064,Chapter 7,India during the Maurya Period,7.2,Why did the satraps begin to fight among themselves?,Because a struggle for power began among the satraps after Alexander's death.,one-sentence,Cause
+Q065,Chapter 7,India during the Maurya Period,7.2,Who did Ashoka send to Sri Lanka for the spread of Buddhism?,His son Mahendra and daughter Sanghamitra.,one-sentence,Factual
+Q066,Chapter 7,India during the Maurya Period,7.2,What were the occupations of the people during the Maurya period?,"Agriculture, carving on ivory, weaving and dyeing cloth, metal work and ship building.",one-sentence,Factual
+Q067,Chapter 7,India during the Maurya Period,7.2,Which animals' engravings are found on the pillars erected by Emperor Ashoka?,"The lion, elephant and bull.",one-sentence,Factual
+Q068,Chapter 7,India during the Maurya Period,7.1,Can you explain: Satrap?,Greek officers appointed by Alexander to administer the conquered territories.,explain,Factual
+Q069,Chapter 7,India during the Maurya Period,7.2,Can you explain: Sudarshan?,A dam built by Emperor Chandragupta Maurya near Junagadh in Gujarat.,explain,Factual
+Q070,Chapter 7,India during the Maurya Period,7.2,Can you explain: 'Devanampiyo Piyadasi'?,A title for Ashoka in his inscriptions meaning 'Beloved-of-the-Gods and He who Looks on with Affection'.,explain,Factual
+Q071,Chapter 7,India during the Maurya Period,7.2,Can you explain: Ashtapad?,The ancient name for chess.,explain,Factual
+Q072,Chapter 7,India during the Maurya Period,7.2,Recall and describe the extent of Chandragupta Maurya's empire.,"It included Magadha, Avanti, Saurashtra and the northwest region of Kabul, Kandahar and Herat.",describe,Conceptual
+Q073,Chapter 7,India during the Maurya Period,7.2,Recall and describe the extent of Ashoka's empire.,"It extended from Afghanistan in the northwest and Nepal in the north to Karnataka and Andhra Pradesh in the south, and from Bengal in the east to Saurashtra in the west.",describe,Conceptual
+Q074,Chapter 7,India during the Maurya Period,7.1;7.2,"Match: Emperor Alexander, Megasthenes, Emperor Ashoka with their descriptions.",Alexander - Emperor of Greece; Megasthenes - Ambassador of Seleucus Nicator; Ashoka - Emperor of Magadha.,match,Factual
+Q075,Chapter 7,India during the Maurya Period,7.1,What is your opinion: Alexander had to turn back.,"His army suffered severe hardships and rebelled, so he was forced to turn back.",opinion,Inferential
+Q076,Chapter 7,India during the Maurya Period,7.1,What is your opinion: Coins of Greek kings were characteristic.,"They had the king on one side and a Greek god on the other, with the king's name written on the coin.",opinion,Inferential
+Q077,Chapter 7,India during the Maurya Period,7.2,What is your opinion: Emperor Ashoka decided never to wage war again.,"He was deeply moved by the bloodshed of the Kalinga war and came to value truth, non-violence, compassion and forgiveness.",opinion,Inferential
+Q078,Chapter 7,India during the Maurya Period,7.2,Describe in your own words: Public welfare works of Emperor Ashoka.,"Free medicines and treatment for people and animals, roads with shade trees, wells and dharmashalas.",describe,Conceptual
+Q079,Chapter 7,India during the Maurya Period,7.2,Describe in your own words: Means of entertainment and sport of the Maurya period.,"Dance and music concerts, wrestling bouts, chariot races, board games and chess (Ashtapad).",describe,Conceptual
+Q080,Chapter 8,States after the Maurya Empire,8.3,Which kings started the minting of gold coins in India?,The Kushana kings.,can-you-tell,Factual
+Q081,Chapter 8,States after the Maurya Empire,8.3,Which city was established by Kanishka in Kashmir?,Kanishkapur.,can-you-tell,Factual
+Q082,Chapter 8,States after the Maurya Empire,8.4,Which king played the veena?,Samudragupta.,can-you-tell,Factual
+Q083,Chapter 8,States after the Maurya Empire,8.6,What is another name for Kamrup?,Pragjyotish.,can-you-tell,Factual
+Q084,Chapter 8,States after the Maurya Empire,8.3,Discuss and write about Emperor Kanishka.,A Kushana king whose empire extended from Kabul to Varanasi; the fourth Buddhist Council was held in Kashmir during his reign and Ashvaghosh and Charaka were at his court.,discuss,Conceptual
+Q085,Chapter 8,States after the Maurya Empire,8.4,Discuss and write about the Iron Pillar at Mehrauli.,"An iron pillar near Delhi bearing the name 'Chandra' that has not rusted in fifteen hundred years, showing ancient Indian metallurgical skill.",discuss,Conceptual
+Q086,Chapter 8,States after the Maurya Empire,8.5,Name a Chinese traveller to India.,Yuan Chwang (also Fa Hien).,puzzle,Factual
+Q087,Chapter 8,States after the Maurya Empire,8.2,A famous Indo-Greek king had discussions with this Bauddha bhikkhu. Name him.,Nagasena.,puzzle,Factual
+Q088,Chapter 8,States after the Maurya Empire,8.5,Name the poet at the court of Emperor Harshavardhan who also wrote his biography.,Banabhatta.,puzzle,Factual
+Q089,Chapter 8,States after the Maurya Empire,8.4,Chandragupta II conquered this State neighbouring Gujarat. Name it.,Malwa.,puzzle,Factual
+Q090,Chapter 8,States after the Maurya Empire,8.2,A Pali word that means question.,Panha.,puzzle,Factual
+Q091,Chapter 8,States after the Maurya Empire,8.2,The most famous Indo-Greek king.,Menander.,puzzle,Factual
+Q092,Chapter 8,States after the Maurya Empire,8.3,Kanishka was the first Emperor to make this from gold.,Coins (gold coins).,puzzle,Factual
+Q093,Chapter 8,States after the Maurya Empire,8.5,An ancient Indian University where the Chinese traveller Yuan Chwang stayed for two years.,Nalanda.,puzzle,Factual
+Q094,Chapter 8,States after the Maurya Empire,8.4;8.5,"Make a comparative chart of the Vardhan and Gupta dynasties (founder, expansion, achievements).","Gupta: founder Shrigupta, expanded by Samudragupta and Chandragupta II, achievements in coins, inscriptions and metallurgy. Vardhan: founder Prabhakar Vardhan, expanded by Harshavardhan, achievements in literature and patronage.",comparison,Comparison
+Q095,Chapter 9,Ancient Kingdoms of the South,9.2,Whose name did the Satavahana kings write before their own?,Their mother's name.,can-you-tell,Factual
+Q096,Chapter 9,Ancient Kingdoms of the South,9.3,What was the ancient name of Kolhapur?,Kuntal.,can-you-tell,Factual
+Q097,Chapter 9,Ancient Kingdoms of the South,9.1;9.2;9.3;9.4;9.5;9.6,Name the ancient dynasties of Southern India.,"Cher, Pandya, Chola, Satavahana, Vakataka, Chalukya, Pallava and Rashtrakuta.",one-sentence,Factual
+Q098,Chapter 9,Ancient Kingdoms of the South,9.2,After the decline of the Maurya Empire which local kings became independent?,"Local kings in Maharashtra, Andhra Pradesh and Karnataka, such as the Satavahanas.",one-sentence,Factual
+Q099,Chapter 9,Ancient Kingdoms of the South,9.5,Write about the achievements of Mahendravarman.,He expanded the Pallava kingdom and was a playwright; the famous ratha temples of Mahabalipuram were sculpted in his son's reign.,short-answer,Conceptual
+Q100,Chapter 9,Ancient Kingdoms of the South,9.2,What is meant by 'Tri-samudra-toya-peet-vahana'?,"'One whose horses have drunk the water of three seas' - the Arabian Sea, Bay of Bengal and Indian Ocean.",short-answer,Factual
+Q101,Chapter 9,Ancient Kingdoms of the South,9.1,What goods were exported from the Muziris port?,"Spices, pearls and precious stones.",short-answer,Factual
+Q102,Chapter 9,Ancient Kingdoms of the South,9.2;9.4;9.5;9.3,"Tabulate dynasties and their capitals: Satavahana, Pandya, Chalukya, Vakataka, Pallava, Madurai, Pratishthan, Kanchipuram, Vatapi.",Satavahana - Pratishthan; Pandya - Madurai; Chalukya - Vatapi; Pallava - Kanchipuram.,tabulate,Application
+Q103,Chapter 10,Ancient India : Cultural,10.4,Make a list of ancient Indian universities.,"Takshashila, Nalanda, Vikramshila, Valabhi, Varanasi and Kanchi.",one-sentence,Factual
+Q104,Chapter 10,Ancient India : Cultural,10.2,Make a list of the Indian goods that were in demand in foreign countries.,"Fine textiles, ivory, precious stones, spices and beautifully made earthen pottery.",one-sentence,Factual
+Q105,Chapter 10,Ancient India : Cultural,10.1,Name the epics and poetic compositions of ancient India.,"Ramayana, Mahabharata, Raghuvansha, Kumarsambhava, Kiratarjuniya, Shishupalvadh, Silappadhikaram and Manimekhalai.",name,Factual
+Q106,Chapter 10,Ancient India : Cultural,10.1,The epic Ramayana was composed by rishi ___.,Valmiki.,fill-blank,Factual
+Q107,Chapter 10,Ancient India : Cultural,10.3,The science of Indian medicine is called ___.,Ayurveda.,fill-blank,Factual
+Q108,Chapter 10,Ancient India : Cultural,10.4,Thousands of students could live at the ___ university.,Nalanda.,fill-blank,Factual
+Q109,Chapter 10,Ancient India : Cultural,10.1,Explain what is meant by 'Tipitaka'.,"The Pali Buddhist canon of three pitakas (sections): Sutta Pitaka, Vinay Pitaka and Abhidhamma Pitaka.",explain,Conceptual
+Q110,Chapter 10,Ancient India : Cultural,10.1,What is the message of the Bhagvad Gita?,"Each one should do their duty without expecting rewards, and the path of devotion to God is open to all.",short-answer,Conceptual
+Q111,Chapter 10,Ancient India : Cultural,10.3,What aspects does Ayurveda take into account?,"The symptoms of an illness, its diagnosis, its treatment and the prevention of illness.",short-answer,Factual
+Q112,Chapter 10,Ancient India : Cultural,10.1,What is meant by Sangham Literature?,Literature compiled in gatherings of learned men (sangham); the most ancient literature in Tamil.,short-answer,Factual
+Q113,Chapter 10,Ancient India : Cultural,10.5,Discuss the art and architecture of the Maurya and Gupta period.,"Maurya: Ashoka's stone pillars, stupas and cave sculptures. Gupta: the art of making images and metallurgy such as the iron pillar at Mehrauli.",discuss,Analytical
+Q114,Chapter 11,Ancient India and the World,11.1,Name the places where articles made in Rome were found.,Kolhapur and Arikamedu.,name,Factual
+Q115,Chapter 11,Ancient India and the World,11.1,Name a new style of art that emerged during the Kushana period in India.,The Gandhara school (Gandhara style) of art.,name,Factual
+Q116,Chapter 11,Ancient India and the World,11.2,What is the language of the books Mahavansa and Deepvansa?,Pali.,name,Factual
+Q117,Chapter 11,Ancient India and the World,11.2,Name a country to which Buddhism had spread in the ancient period.,"Sri Lanka (also China, Japan, Korea, Vietnam, Myanmar, Thailand, Indonesia).",name,Factual
+Q118,Chapter 11,Ancient India and the World,11.2,Think and elaborate: Indian culture had an impact on Southeast Asia.,Sanskrit was known in Funan; Indian-origin kingdoms spread Indian culture; dance-dramas based on the Ramayana and Mahabharata remain popular in Indonesia and Shiva and Vishnu temples were built.,elaborate,Conceptual
+Q119,Chapter 11,Ancient India and the World,11.2,Think and elaborate: The spread of Buddhism in China became easier.,"The Ming Emperor invited bhikkhus Dharmarakshaka and Kashyapmatanga, who translated Indian Buddhist texts into Chinese, giving impetus to its spread.",elaborate,Cause
+Q120,Chapter 11,Ancient India and the World,11.1,"Describe the Gandhara style sculpture on the stupa at Hadda, Afghanistan.","A sculpture in the Gandhara style showing Greek costumes, an amphora and musical instruments, with facial features resembling Greek people.",describe,Conceptual
