@@ -1,0 +1,31 @@
+query_id,question,gold
+Q001,What is history?,1.1
+Q005,What does human life depend on?,1.1
+Q016,"In the past, what materials were used for writing?",2.2
+Q019,"Classify the following as material, written and oral sources: Copper-plate, folk tales, pottery, beads, travelogues, owis, inscriptions, Vedic literature, stupa, coin, Puranas.",2.1;2.2;2.3
+Q020,How did the civilization get the name Harappa?,3.1
+Q023,What will you do when you visit an ancient site to obtain more information about it and to conserve it?,3.1
+Q026,Name the women scholars in Vedic literature.,4.2
+Q029,Right or wrong? Rigveda - Mantras uttered during yajna.,4.1
+Q042,The principle of ___ is very important in Jainism.,5.1
+Q044,What were the teachings of Vardhaman Mahavir?,5.1
+Q054,What is meant by janapada?,6.1
+Q058,Which janapada occupied some part of today's Maharashtra?,6.1
+Q064,Why did the satraps begin to fight among themselves?,7.2
+Q068,Can you explain: Satrap?,7.1
+Q080,Which kings started the minting of gold coins in India?,8.3
+Q084,Discuss and write about Emperor Kanishka.,8.3
+Q095,Whose name did the Satavahana kings write before their own?,9.2
+Q097,Name the ancient dynasties of Southern India.,9.1;9.2;9.3;9.4;9.5;9.6
+Q103,Make a list of ancient Indian universities.,10.4
+Q105,Name the epics and poetic compositions of ancient India.,10.1
+Q114,Name the places where articles made in Rome were found.,11.1
+Q118,Think and elaborate: Indian culture had an impact on Southeast Asia.,11.2
+Q006,What features of our surroundings form the means of our livelihood?,1.2
+Q017,What information is obtained from Vedic literature?,2.4
+Q025,"Fill in the details of human life during the Harappan period (major crops, clothes, ornaments).",3.5
+Q039,Write notes on the religious ideas during the Vedic period.,4.4
+Q045,Which famous quote of Gautama Buddha have you read here and what values does it uphold?,5.2
+Q063,"Match: Sangiti, Dhananand, Pataligram with Ajatshatru, Parishad, Mahagovind, Nanda King.",6.3
+Q086,Name a Chinese traveller to India.,8.5
+Q107,The science of Indian medicine is called ___.,10.3

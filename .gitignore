@@ -1,0 +1,41 @@
+# Keys / secrets
+.env
+*.key
+**/secrets*
+.mcp.json
+
+# Large source workbooks hosted on Zenodo
+Cost and Time/
+*.xlsx
+!data/plans/**/*.xlsx
+!data/bloom/*.xlsx
+# two-evaluator ratings (anonymized) — shipped with the repo
+!data/Evaluation/human_evaluation.xlsx
+input_tokens_per_row.csv
+output_tokens_per_row.csv
+
+# Build artefact — never commit the packaged archive
+*.zip
+
+# Personal / HOLD data — never publish
+*mail*.md
+*evaluator*
+*rater*
+*Validation*
+human_validation_*.csv
+# HOLD until experts have rated
+data/bloom/bloom_expert_key.csv
+# ...but these are code / LLM-derived results, not personal data — keep them
+!src/evaluation/bloom_two_rater_analysis.py
+!src/evaluation/human_validation_analysis.py
+!results/bloom_llm_validation.csv
+
+# Internal development changelog — not for public release
+/CHANGELOG.md
+
+# Caches / junk
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results/generation_run/
+.DS_Store
