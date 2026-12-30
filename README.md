@@ -27,7 +27,6 @@ For every dataset the repository ships the **input prompts**, the **model genera
 ├── data/
 │   ├── generation_prompts/   Verbatim prompts sent to the models (one file per dataset)
 │   ├── generation_outputs/   Model generations (one file per dataset)
-│   ├── squad_clean/          SQuAD in-context prompts with same-passage examples removed
 │   ├── retrieval/            Textbook corpus chunks, queries, and relevance judgments
 │   └── Evaluation/           Automated metrics, LLM-judge scores, human ratings, token/cost table
 ├── src/                      Code (generation, retrieval, evaluation, efficiency)
@@ -56,12 +55,11 @@ All dataset files are stored as gzip-compressed CSV (`.csv.gz`) and share a simp
 - `eduprobe_automated_metrics.gz`, `khanq_automated_metrics.gz`, `squad_automated_metrics.gz`, `textbook_automated_metrics.csv` — per-row reference-based metrics, one file per dataset.
 - `dataset_LLM_as_a_judge.csv`, `textbook_LLM_as_a_judge.csv` — six-dimension LLM-as-judge scores.
 - `human_evaluation.xlsx` — two-evaluator rubric and Bloom-level ratings.
-- `squad_clean_metrics.csv` — metrics for the same-passage-excluded SQuAD prompts.
+- `squad_clean_metrics.csv` — the leakage-free SQuAD in-context results (every in-context example drawn from the target passage excluded), per model and example count.
 - `textbook_30q_table_fitrag.csv` — the FIT-RAG textbook comparison table.
 - `efficiency_tokens_cost_by_model_dataset.csv` — token and list-price cost table.
 
 **Other**
-- `data/squad_clean/` — the SQuAD in-context prompt sets (3/5/7-shot) with same-passage examples removed.
 - `data/retrieval/` — the textbook corpus chunks, the 30 evaluation queries, their relevance judgments, and the full 120-query pool.
 - `src/` — generation, retrieval, evaluation, and efficiency code. `docs/PROMPT_TEMPLATES.md` — the verbatim prompt templates and the LLM-judge rubric.
 
