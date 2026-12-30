@@ -1,26 +1,26 @@
 # AQGRAGprompt
 
-This is the repository for our paper **"A Retrieval-Augmented Generation Framework for Educational Question Generation: Effects of Retrieval, Prompting, and Model Choice"** (Shraddha Sarode and Ashwini Rao, MPSTME, SVKM's NMIMS University, Mumbai).
+This is the repository for our paper "A Retrieval-Augmented Generation Framework for Educational Question Generation: Effects of Retrieval, Prompting, and Model Choice" (Shraddha Sarode and Ashwini Rao, MPSTME, SVKM's NMIMS University, Mumbai).
 
-It contains the **prompts**, **model outputs**, **evaluation scores**, and **code** used to study how *retrieval strategy*, *prompting approach*, and *language-model choice* affect the quality of automatically generated educational questions, across the **EduProbe**, **KhanQ**, and **SQuAD** benchmark datasets and a **Balbharati Grade 6 History** textbook corpus.
+It contains the prompts, model outputs, evaluation scores, and code used to study how *retrieval strategy*, *prompting approach*, and *language-model choice* affect the quality of automatically generated educational questions, across the EduProbe, KhanQ, and SQuAD benchmark datasets and a Balbharati Grade 6 History textbook corpus.
 
 ## Definitions
 
 A few key terms used throughout the repository:
 
-**(A) Context / Passage** — the segment of text from which a question is generated.
+(A) Context / Passage — the segment of text from which a question is generated.
 
-**(B) Prompt** — a textual cue that guides question generation. Following the EduProbe dataset [Maity et al.], a **Long Prompt** is a longer cue covering the main theme of the context, a **Short Prompt** is a condensed cue (a noun phrase from the start of the context), and **Without Prompt (wop)** uses the context alone with no cue.
+(B) Prompt — a textual cue that guides question generation. Following the EduProbe dataset [Maity et al.], a Long Prompt is a longer cue covering the main theme of the context, a Short Prompt is a condensed cue (a noun phrase from the start of the context), and Without Prompt (wop) uses the context alone with no cue.
 
-**(C) Prompting strategy** — how the instruction is built: **Simple** (zero-shot), **Proposed** (a dataset-specific engineered instruction block), **ICL-3/5/7** (in-context learning with 3/5/7 worked examples), **RAG** (adds retrieved background), and **Hybrid** (retrieved background + in-context examples).
+(C) Prompting strategy — how the instruction is built: Simple (zero-shot), Proposed (a dataset-specific engineered instruction block), ICL-3/5/7 (in-context learning with 3/5/7 worked examples), RAG (adds retrieved background), and Hybrid (retrieved background + in-context examples).
 
-**(D) Retrieval mechanism** — how background passages are found: **BM25**, **dense (E5)**, **dynamic hybrid**, **reciprocal rank fusion**, and **cross-encoder reranking**, plus **FIT-RAG** context reduction.
+(D) Retrieval mechanism — how background passages are found: BM25, dense (E5), dynamic hybrid, reciprocal rank fusion, and cross-encoder reranking, plus FIT-RAG context reduction.
 
-**(E) Question** — a generated question that is grounded in the context and consistent with the prompt and strategy.
+(E) Question — a generated question that is grounded in the context and consistent with the prompt and strategy.
 
 ## What is in this repository
 
-For every dataset the repository ships the **input prompts**, the **model generations**, and the **evaluation scores**, plus the **retrieval inputs** for the textbook corpus and the **code** that produces and evaluates everything.
+For every dataset the repository ships the input prompts, the model generations, and the evaluation scores, plus the retrieval inputs for the textbook corpus and the code that produces and evaluates everything.
 
 ```
 .
@@ -39,19 +39,19 @@ For every dataset the repository ships the **input prompts**, the **model genera
 
 All dataset files are stored as gzip-compressed CSV (`.csv.gz`) and share a simple long format — one row per prompt × model. Read them with `pandas.read_csv(path, compression="gzip")` or unzip with `gunzip`.
 
-- **Prompt files** (`data/generation_prompts/`) have the fields: `prompt_id`, `strategy`, `prompt` (EduProbe also has a `variant` column for Long / Short / wop).
-- **Output files** (`data/generation_outputs/`) have: `prompt_id`, `strategy`, `model`, `output`. Join them back to the prompt files on `prompt_id`.
-- **Metric files** (`data/Evaluation/`) have: `prompt_id`, `strategy`, `model`, and the five reference-based scores `BLEU4`, `ROUGEL`, `METEOR`, `ChrF`, `BERTScore` (BLEU-4 and chrF are on 0–100; the rest on 0–1).
+- Prompt files (`data/generation_prompts/`) have the fields: `prompt_id`, `strategy`, `prompt` (EduProbe also has a `variant` column for Long / Short / wop).
+- Output files (`data/generation_outputs/`) have: `prompt_id`, `strategy`, `model`, `output`. Join them back to the prompt files on `prompt_id`.
+- Metric files (`data/Evaluation/`) have: `prompt_id`, `strategy`, `model`, and the five reference-based scores `BLEU4`, `ROUGEL`, `METEOR`, `ChrF`, `BERTScore` (BLEU-4 and chrF are on 0–100; the rest on 0–1).
 
 ## File Descriptions
 
-**Prompts — `data/generation_prompts/`**
+Prompts — `data/generation_prompts/`
 - `eduprobe_prompts.csv.gz`, `khanq_prompts.csv.gz`, `squad_prompts.csv.gz`, `textbook_prompts.csv.gz` — the exact prompts fed to each model, one file per dataset.
 
-**Outputs — `data/generation_outputs/`**
+Outputs — `data/generation_outputs/`
 - `eduprobe_outputs.csv.gz`, `khanq_outputs.csv.gz`, `squad_outputs.csv.gz`, `textbook_outputs.csv.gz` — the raw generations for every prompt × model.
 
-**Evaluation — `data/Evaluation/`**
+Evaluation — `data/Evaluation/`
 - `eduprobe_automated_metrics.gz`, `khanq_automated_metrics.gz`, `squad_automated_metrics.gz`, `textbook_automated_metrics.csv` — per-row reference-based metrics, one file per dataset.
 - `dataset_LLM_as_a_judge.csv`, `textbook_LLM_as_a_judge.csv` — six-dimension LLM-as-judge scores.
 - `human_evaluation.xlsx` — two-evaluator rubric and Bloom-level ratings.
@@ -59,7 +59,7 @@ All dataset files are stored as gzip-compressed CSV (`.csv.gz`) and share a simp
 - `textbook_30q_table_fitrag.csv` — the FIT-RAG textbook comparison table.
 - `efficiency_tokens_cost_by_model_dataset.csv` — token and list-price cost table.
 
-**Other**
+Other
 - `data/retrieval/` — the textbook corpus chunks, the 30 evaluation queries, their relevance judgments, and the full 120-query pool.
 - `src/` — generation, retrieval, evaluation, and efficiency code. `docs/PROMPT_TEMPLATES.md` — the verbatim prompt templates and the LLM-judge rubric.
 
