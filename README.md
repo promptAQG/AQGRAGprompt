@@ -68,12 +68,6 @@ All dataset files are stored as gzip-compressed CSV (`.csv.gz`) and share a simp
 ```bash
 pip install -r requirements.txt
 ```
-
-- **Generation** — `src/pipeline_datasets.py` (EduProbe / KhanQ / SQuAD) and `src/pipeline_textbook.py` (textbook) run prompts → generation → evaluation, reading `data/generation_prompts/`.
-- **Retrieval** — `src/retrieval/retrieval.py evaluate` reproduces the retrieval table from `data/retrieval/`; `background` emits the passages used in the RAG / FIT-RAG prompts.
-- **Evaluation** — the scripts in `src/evaluation/` (significance tests, LLM-judge pipeline and analysis, Bloom analysis, textbook metrics, human-validation agreement) read the scores in `data/Evaluation/`.
-- **Efficiency** — `src/efficiency/efficiency.py` re-measures tokens and rebuilds the list-price cost tables.
-
 ## Notes
 
 - The two small task-specific models (FLAN-T5, finetuned T5) are reported separately and as a lower bound: a 512-token input truncates long prompts.
