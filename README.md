@@ -63,15 +63,6 @@ All dataset files are stored as gzip-compressed CSV (`.csv.gz`) and share a simp
 - `data/retrieval/` — the textbook corpus chunks, the 30 evaluation queries, their relevance judgments, and the full 120-query pool.
 - `src/` — generation, retrieval, evaluation, and efficiency code. `docs/PROMPT_TEMPLATES.md` — the verbatim prompt templates and the LLM-judge rubric.
 
-## Reproducing
-
-```bash
-pip install -r requirements.txt
-```
-## Notes
-
-- The two small task-specific models (FLAN-T5, finetuned T5) are reported separately and as a lower bound: a 512-token input truncates long prompts.
-- The pipeline is text-only (textbook diagrams / maps are not handled) and uses a single passage per item.
 
 ## Contact
 
