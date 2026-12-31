@@ -1,0 +1,1 @@
+Given the passage <{PASSAGE}> generate a Question

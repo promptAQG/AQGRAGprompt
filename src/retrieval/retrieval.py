@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""Textbook retrieval: all five retrievers in one file (reviewer comment R1.3).
+"""Textbook retrieval: the five retrievers and their evaluation.
 
 The five mechanisms that select the background passages placed in the RAG / FIT-RAG
 prompts: BM25, dense E5 (FAISS), query-adaptive (dynamic) hybrid, RRF, and
-cross-encoder reranking of the dynamic-hybrid candidates. Scoring follows
-Retrieval_Real_E5_CrossEncoder.ipynb (the notebook that produced the reported table).
-Real models only -- there is no offline fallback.
+cross-encoder reranking of the dynamic-hybrid candidates.
 
 Run from the repository root:
 
-    python src/retrieval/retrieval.py evaluate     # reproduce results/retrieval_metrics.csv (+ timing, top5)
-    python src/retrieval/retrieval.py background    # the actual background passages each retriever puts in the prompts
-    python src/retrieval/retrieval.py all           # both (default)
+    python src/retrieval/retrieval.py evaluate     # retrieval quality at cut-offs 1, 3, 5 and 10
+    python src/retrieval/retrieval.py background   # the five background passages of every query and retriever
+    python src/retrieval/retrieval.py all          # both (default)
 
 Needs: sentence-transformers, faiss-cpu.
 Inputs:  data/retrieval/{chunks,queries}.csv
-Writes:  results/retrieval_metrics.csv, retrieval_timing.csv, retrieval_top5.csv      (evaluate)
-         results/retrieval_background_passages.csv                                     (background)
+Writes:  results/retrieval_metrics.csv, retrieval_per_query.csv, retrieval_timing.csv   (evaluate)
+         results/retrieval_background_passages.csv                                      (background)
 """
 import argparse
 import math
@@ -35,6 +33,8 @@ DATA, OUT = ROOT / "data" / "retrieval", ROOT / "results"
 DENSE_MODEL = "intfloat/e5-small-v2"
 CE_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 DEPTH, K, REPEATS = 50, 5, 5
+CUTOFFS = (1, 3, 5, 10)
+LOADED = {}      # models kept for reuse by build_textbook_prompts.py
 
 
 def tokenize(text):
@@ -99,8 +99,7 @@ class Dense:
 def dynamic_hybrid(bm25, dense, query, k):
     sparse, semantic = bm25.retrieve(query, DEPTH), dense.retrieve(query, DEPTH)
     s, d = minmax(sparse), minmax(semantic)
-    # BM25 weight from query-term specificity, centred on the corpus median IDF and clipped to [0.15, 0.85]
-    # (as in Retrieval_Real_E5_CrossEncoder.ipynb, which produced the reported table).
+    # BM25 weight from query-term specificity, centred on the corpus median IDF and clipped to [0.15, 0.85].
     known = [bm25.idf[t] for t in tokenize(query) if t in bm25.idf]
     if known:
         spec = float(np.mean(known)) - float(np.median(list(bm25.idf.values())))
@@ -138,7 +137,7 @@ def timed(fn, *args):
 # ----------------------------------------------------------------------------------------------
 def build(collect_timing=False):
     chunks = pd.read_csv(DATA / "chunks.csv", dtype=str).fillna("")
-    # Index the chunk text only: this reproduces the reported dense scores (title + text does not).
+    # Only the chunk text is indexed, without its title.
     items = [{"chunk_id": r.chunk_id, "text": r.text, "corpus": r.text.strip(),
               "chapter": r.chapter, "section": r.section, "title": r.title} for r in chunks.itertuples()]
     queries = pd.read_csv(DATA / "queries.csv", dtype=str)
@@ -157,6 +156,7 @@ def build(collect_timing=False):
         model = SentenceTransformer(DENSE_MODEL)
         ce = CrossEncoder(CE_MODEL)
 
+    LOADED.update(dense=model, cross_encoder=ce)
     bm25, dense = BM25(items), Dense(items, model)
     retrievers = {
         "bm25": lambda q: bm25.retrieve(q, DEPTH),
@@ -169,11 +169,11 @@ def build(collect_timing=False):
 
 
 # ----------------------------------------------------------------------------------------------
-# evaluate  -  reproduce results/retrieval_metrics.csv, retrieval_timing.csv, retrieval_top5.csv
+# evaluate  -  retrieval quality and timing
 # ----------------------------------------------------------------------------------------------
 def evaluate():
     items, queries, retrievers, timing = build(collect_timing=True)
-    metrics, top = [], []
+    metrics = []
     for name, retrieve in retrievers.items():
         retrieve(queries.question.iloc[0])  # warm-up
         seconds = []
@@ -186,41 +186,41 @@ def evaluate():
                 gold = set(q.gold.split(";"))
                 ids = [r["chunk_id"] for r in results]
                 hits = [int(c in gold) for c in ids]
-                ideal = sum(1 / math.log2(i + 2) for i in range(min(len(gold), K)))
-                metrics.append({"retriever": name, "query_id": q.query_id,
-                                "nDCG@5": sum(h / math.log2(i + 2) for i, h in enumerate(hits[:K])) / ideal,
-                                "R@5": sum(hits[:K]) / len(gold), "Hit@5": int(any(hits[:K])),
-                                "MRR": next((1 / (i + 1) for i, h in enumerate(hits) if h), 0.0),
-                                "nDCG@1": hits[0]})
-                top.append({"retriever": name, "query_id": q.query_id, "top5": ";".join(ids[:K])})
+                row = {"retriever": name, "query_id": q.query_id}
+                for k in CUTOFFS:
+                    ideal = sum(1 / math.log2(i + 2) for i in range(min(len(gold), k)))
+                    row[f"nDCG@{k}"] = sum(h / math.log2(i + 2) for i, h in enumerate(hits[:k])) / ideal
+                    row[f"R@{k}"] = sum(hits[:k]) / len(gold)
+                    row[f"P@{k}"] = sum(hits[:k]) / k
+                    row[f"Hit@{k}"] = int(any(hits[:k]))
+                row["MRR"] = next((1 / (i + 1) for i, h in enumerate(hits) if h), 0.0)
+                row["top5"] = ";".join(ids[:K])
+                metrics.append(row)
         timing.append({"step": f"query {name}", "mean_s": np.mean(seconds), "median_s": np.median(seconds),
                        "p95_s": np.quantile(seconds, 0.95), "runs": len(seconds)})
 
     OUT.mkdir(exist_ok=True)
     per_query = pd.DataFrame(metrics)
-    summary = per_query.groupby("retriever", sort=False)[["nDCG@5", "R@5", "Hit@5", "MRR", "nDCG@1"]].mean()
+    summary = per_query.drop(columns=["query_id", "top5"]).groupby("retriever", sort=False).mean()
     summary.round(4).to_csv(OUT / "retrieval_metrics.csv")
+    per_query.round(4).to_csv(OUT / "retrieval_per_query.csv", index=False)
     timing = pd.DataFrame(timing).assign(machine=f"{platform.processor()} (CPU), {platform.system()}")
     timing.round(5).to_csv(OUT / "retrieval_timing.csv", index=False)
-    top = pd.DataFrame(top)
-    top.to_csv(OUT / "retrieval_top5.csv", index=False)
 
     print(f"chunks={len(items)} queries={len(queries)}\n")
-    print(summary.round(4).to_string())
-    wide = top.pivot(index="query_id", columns="retriever", values="top5")
-    print(f"\nqueries where reranked top-5 differs from hybrid: {(wide.reranked != wide.hybrid).sum()}/{len(wide)}\n")
-    print(timing.drop(columns="machine").round(4).to_string(index=False))
+    print(summary.round(4).T.to_string())
+    print("\n" + timing.drop(columns="machine").round(4).to_string(index=False))
     print("\n" + timing.machine.iloc[0])
 
 
 # ----------------------------------------------------------------------------------------------
-# background  -  the actual passages each retriever places in the RAG / FIT-RAG prompts
+# background  -  the passages each retriever supplies to the RAG / FIT-RAG prompts
 # ----------------------------------------------------------------------------------------------
 def background(k=K, only=None):
     """Top-k background passages per query, per retriever -- the context block fed to the prompt.
 
-    Writes results/retrieval_background_passages.csv (one row per retrieved passage, with its
-    full text), so the exact background given to the generator for every query is reproducible.
+    The gold section is left out because it is already the target passage of the prompt.
+    Writes results/retrieval_background_passages.csv (one row per retrieved passage, with its text).
     """
     items, queries, retrievers, _ = build(collect_timing=False)
     if only:
@@ -228,7 +228,9 @@ def background(k=K, only=None):
     rows = []
     for name, retrieve in retrievers.items():
         for q in queries.itertuples():
-            for rank, r in enumerate(retrieve(q.question)[:k], start=1):
+            gold = set(q.gold.split(";"))
+            others = [r for r in retrieve(q.question) if r["chunk_id"] not in gold][:k]
+            for rank, r in enumerate(others, start=1):
                 rows.append({"retriever": name, "query_id": q.query_id, "question": q.question,
                              "rank": rank, "chunk_id": r["chunk_id"], "chapter": r["chapter"],
                              "section": r["section"], "title": r["title"],
@@ -248,7 +250,7 @@ def background(k=K, only=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Textbook retrieval: five retrievers, one file (R1.3).")
+    ap = argparse.ArgumentParser(description="Textbook retrieval: five retrievers and their evaluation.")
     ap.add_argument("task", nargs="?", default="all", choices=["all", "evaluate", "background"],
                     help="which step to run")
     ap.add_argument("--k", type=int, default=K, help="passages per query for 'background' (default 5)")

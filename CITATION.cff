@@ -10,7 +10,7 @@ authors:
   - family-names: "Rao"
     given-names: "Ashwini"
     affiliation: "MPSTME, SVKM's NMIMS University, Mumbai, India"
-doi: "TODO-Zenodo-DOI"   # replace with the Zenodo archive DOI once minted
+doi: "10.5281/zenodo.25811239"  
 preferred-citation:
   type: article
   title: "A Retrieval-Augmented Generation Framework for Educational Question Generation: Effects of Retrieval, Prompting, and Model Choice"

@@ -227,42 +227,57 @@ PASSAGE:
 {PASSAGE}
 ```
 
-## Hybrid (in-context + retrieval-augmented)
-
-```
-[Same instruction block and Output Format as the dataset's engineered block above, combining the
-in-context and retrieval-augmented elements:]
-- A set of worked in-context examples (as in the ICL template) selected from other subsections by
-  matching the target passage's question type; the target passage is never used as an example.
-- 'Relevant Background Information' containing the retrieved paragraphs (as in the RAG template);
-  the same answer-grounding constraints apply.
-
-EXAMPLES:
-{IN_CONTEXT_EXAMPLES}           # type-matched worked Q-A sets
-
-'Relevant Background Information':
-{RETRIEVED_BACKGROUND}          # top-k chunks returned by the retriever
-
-PASSAGE:
-{PASSAGE}
-```
-
 ## FIT-RAG (relevance-compressed retrieval)
 
-Identical to the RAG template, except the retrieved background is first compressed to its most
-query-relevant sentences (sentence embeddings scored against the query) under a fixed character
-budget.
+Identical to the RAG template, except that the retrieved background is first shortened. Each chunk is
+split into windows of two sentences, the windows are ranked by their E5 similarity to the query, and the
+best ones are kept: the top three windows for 22 of the 30 queries, and as many as fit in 800 characters for
+the other 8 (see [`../src/build_textbook_prompts.py`](../src/build_textbook_prompts.py)).
 
 ```
 [Identical to the RAG template, except:]
 - Each retrieved chunk is reduced to its most query-relevant sentences using a sentence-window
-  relevance filter, under a fixed character budget.
+  relevance filter, under a fixed limit.
 - The compressed text, not the full chunks, is inserted into 'Relevant Background Information'.
 
 'Relevant Background Information':
 {COMPRESSED_BACKGROUND}         # query-relevant sentences only
 
 PASSAGE:
+{PASSAGE}
+```
+
+## Short textbook prompts for the T5 models (`local_single_question`)
+
+FLAN-T5-large and the fine-tuned T5 read at most 512 input tokens. On the 30 textbook queries that are
+scored against the textbook's own questions they receive these shorter prompts.
+
+FLAN-T5-large:
+
+```
+Passage: {PASSAGE}
+
+Generate six questions with answers about the passage, one for each Bloom level: Remember, Understand, Apply, Analyze, Evaluate, Create.
+```
+
+Fine-tuned T5 (the format it was trained on):
+
+```
+You are an expert educational question generator.
+
+Instructions:
+- Generate EXACTLY 1 question-answer pair from the passage.
+- The question must be Factual (e.g., What is / Who was / Which is / What are).
+- The question must be strictly based on the passage.
+- Do NOT use any external knowledge.
+- The question must be clear, specific, and suitable for educational use.
+- The answer must be directly extractable (span-based) from the passage.
+
+Output Format:
+Q1 (Factual): <question>
+A1: <answer>
+
+Passage:
 {PASSAGE}
 ```
 
